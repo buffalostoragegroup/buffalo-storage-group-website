@@ -38,6 +38,19 @@
     .zip-search-feedback.is-error { color: #a41320; }
     .zip-result-note { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
     .zip-distance { display: inline-block; width: fit-content; margin: 0 0 10px; padding: 3px 9px; border-radius: 4px; background: #e3edf8; color: #092b57; font-size: 0.82rem; font-weight: 700; }
+    .location-offer { margin-top: 12px; padding: 12px; border: 1px solid #b8d5c0; border-radius: 8px; background: #f2f8f3; }
+    .location-promo { margin: 0 0 6px; color: #175a2b; font-weight: 800; font-size: 0.95rem; line-height: 1.3; }
+    .location-start-price { margin: 0 0 5px; color: #092b57; line-height: 1.3; }
+    .location-price-label, .location-price-period { font-size: 0.9rem; font-weight: 600; }
+    .location-start-price strong { font-size: 1.65rem; font-weight: 900; white-space: nowrap; }
+    .location-offer-details, .location-extra-offer { margin: 0; color: #344054; font-size: 0.82rem; line-height: 1.45; }
+    .location-extra-offer { border-top: 1px solid #b8d5c0; padding-top: 8px; margin-top: 8px; }
+    .location-offer-unavailable { background: #f5f7fa; border-color: #dce3eb; }
+    .location-offer-unavailable .location-promo { color: #344054; }
+    .location-offer-unavailable .location-start-price { font-weight: 800; }
+    .location-offer-notice { margin: 14px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .location-card .card-title-row { flex-wrap: wrap; gap: 4px 8px; }
+    .location-card .status-badge { max-width: 100%; white-space: normal; }
     @media (max-width: 760px) {
       .zip-search-layout { grid-template-columns: 1fr; gap: 14px; }
       .zip-search { padding: 20px 0; }
@@ -139,6 +152,11 @@
               <h3>North Tonawanda Self Storage</h3>
               <p class="facility-type">North Tonawanda self storage.</p>
               <p class="location-address">1212 Erie Avenue<br>North Tonawanda, NY 14120</p>
+              <div class="location-offer">
+                <p class="location-promo">50% off first two months on select units</p>
+                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$34.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-offer-details">5×10 unit · $69/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website">
                   <img src="images/facilities/north-tonawanda-storage-corrected.png" alt="North Tonawanda Self Storage">
@@ -156,6 +174,11 @@
               <h3>Colvin Storage</h3>
               <p class="facility-type">Traditional self storage units.</p>
               <p class="location-address">540 Colvin Avenue<br>Buffalo, NY 14216</p>
+              <div class="location-offer">
+                <p class="location-promo">50% off first two months on select units</p>
+                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-offer-details">5×10 unit · $99/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website">
                   <img src="images/facilities/colvin-storage-corrected.png" alt="Colvin Storage">
@@ -176,6 +199,11 @@
               </div>
               <p class="facility-type">New self storage facility.</p>
               <p class="location-address">321 Commerce Drive<br>Amherst, NY 14228</p>
+              <div class="location-offer">
+                <p class="location-promo">50% off first four months on select units</p>
+                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$24.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-offer-details">5×10 unit · $49/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website">
                   <img src="images/facilities/amherst-self-storage-black-gray.png" alt="Amherst Self Storage">
@@ -193,6 +221,12 @@
               <h3>Epic Storage – Buffalo</h3>
               <p class="facility-type">West Side self storage.</p>
               <p class="location-address">1485 Niagara Street<br>Buffalo, NY 14213</p>
+              <div class="location-offer">
+                <p class="location-promo">50% off first two months</p>
+                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-offer-details">5×7 unit · $99/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+                <p class="location-extra-offer"><strong>Crescendo residents:</strong> First two months free with residency proof. New rentals only; cannot combine offers.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
@@ -210,6 +244,11 @@
               <h3>Epic Storage – Clarence Center</h3>
               <p class="facility-type">Clarence Center self storage.</p>
               <p class="location-address">8550 Roll Road<br>Clarence Center, NY 14032</p>
+              <div class="location-offer">
+                <p class="location-promo">50% off first two months</p>
+                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$54.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-offer-details">10×10 unit · $109/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
@@ -227,6 +266,11 @@
               <h3>534 Colvin Garages</h3>
               <p class="facility-type">Garage and commercial storage.</p>
               <p class="location-address">534 Colvin Avenue<br>Buffalo, NY 14216</p>
+              <div class="location-offer location-offer-unavailable">
+                <p class="location-promo">Currently full</p>
+                <p class="location-start-price">Call for pricing</p>
+                <p class="location-offer-details">Contact the facility for availability and waitlist information.</p>
+              </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.534colvingarages.com/" target="_blank" rel="noopener" aria-label="Visit the 534 Colvin Garages website">
                   <img src="images/facilities/534-colvin-garages.png" alt="534 Colvin Garages">
@@ -236,7 +280,7 @@
           </article>
         </div>
 
-        
+        <p class="location-offer-notice">Starting prices reflect advertised promotional monthly rent on the lowest-priced available unit. Rates, fees, promotions and availability may change; visit the facility rental page for current details.</p>
       </div>
     </section>
 
