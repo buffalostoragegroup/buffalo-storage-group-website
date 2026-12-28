@@ -38,19 +38,25 @@
     .zip-search-feedback.is-error { color: #a41320; }
     .zip-result-note { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
     .zip-distance { display: inline-block; width: fit-content; margin: 0 0 10px; padding: 3px 9px; border-radius: 4px; background: #e3edf8; color: #092b57; font-size: 0.82rem; font-weight: 700; }
-    .location-offer { margin-top: 12px; padding: 12px; border: 1px solid #b8d5c0; border-radius: 8px; background: #f2f8f3; }
-    .location-promo { margin: 0 0 6px; color: #175a2b; font-weight: 800; font-size: 0.95rem; line-height: 1.3; }
+    .home-page #promotion-title { max-width: 880px; font-size: clamp(1.6rem, 3.3vw, 2.5rem); }
+    .home-page #promotion-title .promo-highlight { color: #ffd34d; }
+    .home-page .hero:not(.location-hero) .button { color: #092b57; background: #ffd34d; border-color: #ffd34d; }
+    .home-page .hero:not(.location-hero) .button:hover, .home-page .hero:not(.location-hero) .button:focus-visible { background: #ffe38a; border-color: #ffe38a; }
+    .location-offer { margin-top: 12px; padding: 12px; border: 2px solid #c51a2b; border-radius: 8px; background: #fff7dc; overflow: hidden; }
+    .location-promo { margin: -12px -12px 10px; padding: 10px 12px; color: #fff; background: #b51627; font-weight: 900; font-size: 1.05rem; line-height: 1.25; }
     .location-start-price { margin: 0 0 5px; color: #092b57; line-height: 1.3; }
     .location-price-label, .location-price-period { font-size: 0.9rem; font-weight: 600; }
-    .location-start-price strong { font-size: 1.65rem; font-weight: 900; white-space: nowrap; }
+    .location-start-price strong { color: #9c1725; font-size: 1.9rem; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .location-offer-details, .location-extra-offer { margin: 0; color: #344054; font-size: 0.82rem; line-height: 1.45; }
-    .location-extra-offer { border-top: 1px solid #b8d5c0; padding-top: 8px; margin-top: 8px; }
-    .location-offer-unavailable { background: #f5f7fa; border-color: #dce3eb; }
-    .location-offer-unavailable .location-promo { color: #344054; }
+    .location-extra-offer { border-top: 1px solid #dec374; padding-top: 8px; margin-top: 8px; }
+    .location-extra-offer strong { color: #9c1725; }
+    .location-offer-unavailable { background: #f5f7fa; border: 1px solid #dce3eb; }
+    .location-offer-unavailable .location-promo { margin: 0 0 6px; padding: 0; color: #344054; background: transparent; font-size: 0.95rem; }
     .location-offer-unavailable .location-start-price { font-weight: 800; }
     .location-offer-notice { margin: 14px 0 0; color: var(--muted); font-size: 0.86rem; }
     .location-card .card-title-row { flex-wrap: wrap; gap: 4px 8px; }
     .location-card .status-badge { max-width: 100%; white-space: normal; }
+    .amherst-location-card .status-badge { background: #ffd34d; color: #092b57; border: 1px solid #d49d0b; font-size: 0.7rem; }
     @media (max-width: 760px) {
       .zip-search-layout { grid-template-columns: 1fr; gap: 14px; }
       .zip-search { padding: 20px 0; }
@@ -96,7 +102,7 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="promotion-title">
       <div class="container hero-content">
-        <h1 id="promotion-title">Save up to 50% off your first four months!</h1>
+        <h1 id="promotion-title">Save up to <span class="promo-highlight">50% off</span> your first four months!</h1>
         <p class="hero-copy">At participating storage locations and on select units. Offers and terms vary by location.</p>
         <a class="button" href="#locations">Find Your Storage Deal</a>
       </div>
