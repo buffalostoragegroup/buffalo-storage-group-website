@@ -20,6 +20,33 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="styles.css?v=34">
   <script src="navigation.js" defer></script>
+  <style>
+    .zip-search { padding: 24px 0; background: #f5f7fa; border-bottom: 1px solid #dce3eb; }
+    .zip-search[hidden], .zip-reset[hidden], .zip-result-note[hidden], .zip-distance[hidden] { display: none; }
+    .zip-search-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); gap: 20px 32px; align-items: center; }
+    .zip-search h2 { margin: 0 0 5px; font-size: clamp(1.5rem, 2.8vw, 2rem); }
+    .zip-search-description { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .zip-search-form label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin: 0 0 5px; }
+    .zip-search-controls { display: flex; gap: 8px; align-items: stretch; }
+    .zip-search-input { min-width: 0; flex: 1; width: 100%; border: 1px solid #8a9bb0; border-radius: 6px; padding: 12px 14px; background: #fff; color: var(--navy); font: inherit; font-size: 1rem; }
+    .zip-search-input:focus-visible, .zip-search button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .zip-search-input[aria-invalid="true"] { border-color: #ba1521; }
+    .zip-search-submit, .zip-reset { font-family: inherit; cursor: pointer; white-space: nowrap; }
+    .zip-search-submit:disabled { opacity: 0.65; cursor: wait; }
+    .zip-reset { padding: 8px 0; border: 0; background: transparent; text-decoration: underline; color: var(--navy); font-size: 0.9rem; font-weight: 700; }
+    .zip-search-feedback { margin: 7px 0 0; color: var(--navy); font-size: 0.9rem; }
+    .zip-search-feedback.is-error { color: #a41320; }
+    .zip-result-note { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .zip-distance { display: inline-block; width: fit-content; margin: 0 0 10px; padding: 3px 9px; border-radius: 4px; background: #e3edf8; color: #092b57; font-size: 0.82rem; font-weight: 700; }
+    @media (max-width: 760px) {
+      .zip-search-layout { grid-template-columns: 1fr; gap: 14px; }
+      .zip-search { padding: 20px 0; }
+    }
+    @media (max-width: 380px) {
+      .zip-search-controls { flex-direction: column; }
+      .zip-search-submit { width: 100%; }
+    }
+  </style>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -62,6 +89,24 @@
       </div>
     </section>
 
+    <section class="zip-search" id="zip-search" aria-labelledby="zip-search-title" hidden>
+      <div class="container zip-search-layout">
+        <div>
+          <h2 id="zip-search-title">Find Storage Near You</h2>
+          <p class="zip-search-description">Enter your ZIP code to compare nearby storage locations.</p>
+        </div>
+        <form class="zip-search-form" id="zip-search-form" role="search" novalidate>
+          <label for="zip-code">ZIP code</label>
+          <div class="zip-search-controls">
+            <input class="zip-search-input" id="zip-code" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="e.g. 14226" maxlength="5" required pattern="[0-9]{5}" aria-describedby="zip-search-feedback">
+            <button class="button zip-search-submit" type="submit">Search Storage</button>
+          </div>
+          <p class="zip-search-feedback" id="zip-search-feedback" role="status" aria-live="polite"></p>
+          <button type="button" class="zip-reset" id="zip-reset" hidden>Clear search</button>
+        </form>
+      </div>
+    </section>
+
     <section class="calculator-callout" aria-labelledby="calculator-callout-title">
       <div class="container calculator-callout-content">
         <div>
@@ -76,11 +121,12 @@
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Buffalo Storage Group facilities</p>
-          <h2>Our Locations</h2>
+          <h2 id="location-results-title">Our Locations</h2>
           <p>
             Each location has its own identity and serves its local community,
             with support from Buffalo Storage Group.
           </p>
+          <p class="zip-result-note" id="zip-result-note" hidden></p>
         </div>
 
         <div class="card-grid location-grid">
@@ -284,5 +330,205 @@
       <p>&copy; 2026 Buffalo Storage Group. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+  (() => {
+    'use strict';
+    const section = document.getElementById('zip-search');
+    const form = document.getElementById('zip-search-form');
+    const input = document.getElementById('zip-code');
+    const button = form.querySelector('button[type="submit"]');
+    const reset = document.getElementById('zip-reset');
+    const feedback = document.getElementById('zip-search-feedback');
+    const grid = document.querySelector('#locations .location-grid');
+    const heading = document.getElementById('location-results-title');
+    const note = document.getElementById('zip-result-note');
+    if (!grid || !heading || !note) return;
+
+    // Approximate ZIP centroids, cached locally for common Western New York ZIPs.
+    // Other US ZIP codes are looked up using the public Zippopotam.us API.
+    const localZips = {
+  "14031": [
+    42.9986,
+    -78.6144
+  ],
+  "14032": [
+    43.0462,
+    -78.6304
+  ],
+  "14068": [
+    43.0292,
+    -78.7666
+  ],
+  "14120": [
+    43.0706,
+    -78.8214
+  ],
+  "14150": [
+    42.9951,
+    -78.8818
+  ],
+  "14213": [
+    42.9167,
+    -78.8928
+  ],
+  "14215": [
+    42.9334,
+    -78.8091
+  ],
+  "14216": [
+    42.9439,
+    -78.8606
+  ],
+  "14217": [
+    42.9753,
+    -78.8812
+  ],
+  "14221": [
+    42.9853,
+    -78.7224
+  ],
+  "14222": [
+    42.9183,
+    -78.875
+  ],
+  "14223": [
+    42.9745,
+    -78.8484
+  ],
+  "14224": [
+    42.8371,
+    -78.7484
+  ],
+  "14225": [
+    42.9258,
+    -78.7483
+  ],
+  "14226": [
+    42.9749,
+    -78.7935
+  ],
+  "14227": [
+    42.8848,
+    -78.7472
+  ],
+  "14228": [
+    43.0387,
+    -78.7785
+  ],
+  "14304": [
+    43.0996,
+    -78.9543
+  ]
+};
+    const locations = Array.from(grid.querySelectorAll('.location-card')).map((card, index) => {
+      const zip = card.querySelector('.location-address').textContent.match(/\b\d{5}\b/)?.[0];
+      const badge = document.createElement('span');
+      badge.className = 'zip-distance';
+      badge.hidden = true;
+      card.querySelector('.location-card-content').prepend(badge);
+      return {card, index, zip, coords: localZips[zip], badge};
+    });
+    if (locations.some(location => !location.coords)) return;
+    let searchId = 0;
+    let controller;
+
+    function distance(a, b) {
+      const rad = Math.PI / 180;
+      const dLat = (b[0] - a[0]) * rad;
+      const dLon = (b[1] - a[1]) * rad;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+      return 3958.76 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+    function setFeedback(text, error = false) {
+      feedback.textContent = text;
+      feedback.classList.toggle('is-error', error);
+    }
+    function restore() {
+      locations.forEach(location => {
+        location.badge.hidden = true;
+        grid.append(location.card);
+      });
+      heading.textContent = 'Our Locations';
+      note.hidden = true;
+    }
+    async function lookup(zip, signal) {
+      if (Object.prototype.hasOwnProperty.call(localZips, zip)) return localZips[zip];
+      const response = await fetch('https://api.zippopotam.us/us/' + encodeURIComponent(zip), {signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error('ZIP lookup unavailable');
+      const result = await response.json();
+      const place = result.places?.[0];
+      const coords = [Number(place?.latitude), Number(place?.longitude)];
+      if (!place || !coords.every(Number.isFinite)) return null;
+      return coords;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const zip = input.value.trim();
+      const id = ++searchId;
+      controller?.abort();
+      controller = new AbortController();
+      restore();
+      input.removeAttribute('aria-invalid');
+      reset.hidden = false;
+      if (!/^\d{5}$/.test(zip)) {
+        button.disabled = false;
+        input.setAttribute('aria-invalid', 'true');
+        setFeedback('Enter a valid 5-digit US ZIP code.', true);
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      setFeedback('Finding nearby storage...');
+      const currentController = controller;
+      const signal = currentController.signal;
+      const timeout = setTimeout(() => currentController.abort(), 6500);
+      try {
+        const origin = await lookup(zip, signal);
+        if (id !== searchId) return;
+        if (!origin) {
+          input.setAttribute('aria-invalid', 'true');
+          setFeedback('ZIP code not found. Check the number and try again.', true);
+          return;
+        }
+        const ranked = locations.map(location => ({...location, miles: distance(origin, location.coords)}))
+          .sort((a, b) => a.miles - b.miles || a.index - b.index);
+        ranked.forEach(location => {
+          location.badge.textContent = location.zip === zip ? 'Same ZIP code' : location.miles.toFixed(1) + ' mi by ZIP';
+          location.badge.hidden = false;
+          grid.append(location.card);
+        });
+        const nearest = ranked[0].miles;
+        heading.textContent = 'Storage locations nearest ' + zip;
+        note.textContent = (nearest > 50 ? 'Our locations are in Western New York. ' : '') +
+          'Showing ' + ranked.length + ' locations, closest first. Distances are estimates between ZIP code centers, not driving distances.';
+        note.hidden = false;
+        setFeedback(ranked.length + ' locations sorted by distance from ' + zip + '.');
+        const results = document.getElementById('locations');
+        const offset = (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 12;
+        window.scrollTo({top: Math.max(0, results.getBoundingClientRect().top + window.scrollY - offset), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      } catch (error) {
+        if (id !== searchId) return;
+        setFeedback('ZIP lookup is temporarily unavailable. You can still browse all locations below.', true);
+      } finally {
+        clearTimeout(timeout);
+        if (id === searchId) button.disabled = false;
+      }
+    });
+    reset.addEventListener('click', () => {
+      ++searchId;
+      controller?.abort();
+      input.value = '';
+      input.removeAttribute('aria-invalid');
+      button.disabled = false;
+      reset.hidden = true;
+      setFeedback('');
+      restore();
+      input.focus();
+    });
+    section.hidden = false;
+  })();
+  </script>
 </body>
 </html>
