@@ -1213,3 +1213,27 @@ h3 {
   .home-page .calculator-callout { padding: 24px 0; }
   .home-page .calculator-callout-button { width: 100%; }
 }
+
+
+/* Facility profiles: preserve the direct rental route alongside optional details. */
+.facility-profile-link {display:block;position:relative;z-index:3;width:100%;text-align:center;border:1px solid #092b57;border-radius:6px;color:#092b57;background:#fff;padding:10px;font-weight:700;text-decoration:none;}
+.facility-profile-link:hover,.facility-profile-link:focus-visible {background:#e8f0f8;}
+.profile-photo {border:1px solid #dce3eb;border-radius:12px;display:grid;place-items:center;background:#fff;padding:16px;min-width:0;}
+.profile-photo img {width:100%;height:auto;max-height:420px;object-fit:contain;}
+.facility-profile .location-offer {background:#fff4d3;border:1px solid #dec374;border-radius:8px;padding:16px;margin:0 0 20px;}
+.facility-profile .location-promo {font-weight:800;color:#9c1725;margin:0 0 8px;font-size:1.15rem;}
+.facility-profile .location-start-price {font-weight:700;margin:0 0 8px;}
+.facility-profile .location-start-price strong {color:#9c1725;font-size:1.8rem;}
+.facility-profile .location-offer-details,.facility-profile .location-extra-offer {margin:8px 0 0;color:#344054;}
+.facility-profile .location-offer-unavailable {background:#f5f7fa;border-color:#dce3eb;}
+.profile-units {background:#f5f7fa;}
+.profile-units .unit-list {list-style:none;padding:0;margin:20px 0;background:white;border:1px solid #dce3eb;border-radius:10px;}
+.profile-units .unit-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:16px;border-bottom:1px solid #dce3eb;align-items:center;}
+.profile-units .unit-row:last-child {border-bottom:0;}
+.profile-units .unit-row small {display:block;color:#475467;overflow-wrap:anywhere;}
+.profile-units .unit-rate {text-align:right;}
+.profile-units .unit-rate strong {font-size:1.25rem;color:#092b57;white-space:nowrap;}
+.profile-units .unit-rate strong span {font-size:.85rem;}
+.profile-units .wait-status {color:#9c1725;font-weight:700;}
+.profile-units .location-offer-notice {font-size:.9rem;color:#475467;}
+@media(max-width:420px){.profile-units .unit-row{padding:12px;gap:8px;}.profile-units .unit-rate strong{font-size:1.05rem;}.profile-units .unit-row small{font-size:.82rem;}}
