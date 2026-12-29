@@ -1237,3 +1237,9 @@ h3 {
 .profile-units .wait-status {color:#9c1725;font-weight:700;}
 .profile-units .location-offer-notice {font-size:.9rem;color:#475467;}
 @media(max-width:420px){.profile-units .unit-row{padding:12px;gap:8px;}.profile-units .unit-rate strong{font-size:1.05rem;}.profile-units .unit-row small{font-size:.82rem;}}
+
+/* Original facility photos: preserve aspect ratio and avoid enlarging small source images. */
+.profile-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-items:start;margin:12px 0 0;}
+.profile-gallery a{display:flex;justify-content:center;align-items:flex-start;min-width:0;}
+.profile-photo .profile-gallery img{width:auto;max-width:100%;height:auto;max-height:210px;object-fit:contain;border-radius:6px;}
+.profile-gallery a:last-child:nth-child(odd){grid-column:1/-1;}
