@@ -65,6 +65,34 @@
       .zip-search-controls { flex-direction: column; }
       .zip-search-submit { width: 100%; }
     }
+
+    .comparison-controls { background:#f5f7fa; border:1px solid #dce3eb; padding:18px; border-radius:10px; margin:0 0 24px; }
+    .comparison-controls[hidden], .comparison-empty[hidden], .location-card[hidden], .unit-row[hidden] { display:none !important; }
+    .comparison-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; }
+    .comparison-fields label { display:grid; gap:5px; font-size:.88rem; font-weight:700; color:#092b57; min-width:0; }
+    .comparison-fields select { width:100%; box-sizing:border-box; min-width:0; font:inherit; font-weight:500; color:#092b57; background:white; border:1px solid #8a9bb0; border-radius:6px; padding:10px 8px; min-height:44px; }
+    .comparison-fields select:disabled { opacity:.6; }
+    .comparison-fields select:focus-visible, .comparison-status button:focus-visible { outline:3px solid #356ca5; outline-offset:2px; }
+    .comparison-status { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+    .comparison-status p, .comparison-help { margin:0; color:#344054; font-size:.85rem; }
+    .comparison-status button { background:transparent; border:0; color:#092b57; text-decoration:underline; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer; padding:8px 0; }
+    .comparison-empty { padding:24px; background:#f5f7fa; border-radius:8px; color:#092b57; }
+    .location-grid { align-items:start; grid-auto-rows:auto; }
+    .location-card { height:auto; }
+    .unit-comparison { position:relative; z-index:2; margin:16px 0 8px; pointer-events:none; }
+    .unit-comparison h4 { margin:0 0 7px; font-size:1rem; color:#092b57; }
+    .unit-list { list-style:none; margin:0; padding:0; }
+    .unit-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; padding:9px 0; border-top:1px solid #dce3eb; font-size:.88rem; color:#092b57; }
+    .unit-row small { display:block; color:#475467; line-height:1.35; font-size:.76rem; overflow-wrap:anywhere; }
+    .unit-rate { text-align:right; }
+    .unit-rate strong { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:1rem; }
+    .unit-rate strong span { font-size:.75rem; font-weight:500; }
+    .wait-status { color:#8b1826; font-weight:700; }
+    .location-actions { flex-wrap:wrap; gap:8px; }
+    .unit-rent-link { display:block; position:relative; z-index:3; width:100%; text-align:center; border-radius:6px; background:#092b57; color:#fff !important; padding:10px; font-weight:700; text-decoration:none; }
+    .unit-rent-link:hover,.unit-rent-link:focus-visible { background:#164878; }
+    @media(max-width:760px) { .comparison-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:420px) { .comparison-fields { grid-template-columns:1fr; } }
   </style>
 </head>
 <body class="home-page">
@@ -148,8 +176,21 @@
           <p class="zip-result-note" id="zip-result-note" hidden></p>
         </div>
 
+        <div class="comparison-controls" id="comparison-controls" hidden>
+          <div class="comparison-fields">
+            <label>Unit size<select id="filter-size"><option value="">Any size</option><option value="5x7">5 × 7 ft</option><option value="5x10">5 × 10 ft</option><option value="10x10">10 × 10 ft</option><option value="10x12">10 × 12 ft</option><option value="10x15">10 × 15 ft</option><option value="10x16">10 × 16 ft</option><option value="10x17">10 × 17 ft</option><option value="10x20">10 × 20 ft</option><option value="10x25">10 × 25 ft</option><option value="10x30">10 × 30 ft</option></select></label>
+            <label>Maximum monthly price<select id="filter-price"><option value="">Any price</option><option value="50">$50</option><option value="75">$75</option><option value="100">$100</option><option value="150">$150</option><option value="200">$200</option><option value="300">$300</option></select></label>
+            <label>Price basis<select id="price-basis"><option value="price">Introductory / advertised</option><option value="regular">Regular monthly rate</option></select></label>
+            <label>Storage features<select id="filter-amenity"><option value="">Any feature</option><option value="drive">Drive-up access</option><option value="climate">Climate-controlled</option><option value="protected">Climate-protected indoor</option><option value="indoor">Indoor storage</option><option value="parking">Outdoor vehicle parking</option><option value="access">24/7 access</option><option value="security">Video surveillance</option></select></label>
+            <label>Distance from ZIP<select id="filter-distance" disabled><option value="">Any distance</option><option value="5">Within 5 miles</option><option value="10">Within 10 miles</option><option value="15">Within 15 miles</option><option value="25">Within 25 miles</option></select></label>
+            <label>Sort by<select id="filter-sort"><option value="default">Default order</option><option value="nearest" disabled>Nearest location</option><option value="price">Lowest matching price</option></select></label>
+          </div>
+          <div class="comparison-status"><p id="comparison-count" role="status" aria-live="polite"></p><button type="button" id="clear-filters">Clear filters</button></div>
+          <p class="comparison-help">Price filters use your selected price basis. With a unit filter applied, waitlisted units are excluded. Distance is estimated from ZIP code centers.</p>
+        </div>
+        <div id="comparison-empty" class="comparison-empty" hidden>No matching facilities. Try changing the filters or clearing your search.</div>
         <div class="card-grid location-grid">
-          <article class="storage-card location-card north-tonawanda-location-card">
+          <article class="storage-card location-card north-tonawanda-location-card" data-facility="north-tonawanda" data-amenities="access security">
             <a class="card-stretched-link" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website"></a>
             <a class="facility-logo facility-logo-nt" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website">
               <img src="images/facilities/north-tonawanda-storage-corrected.png" alt="North Tonawanda Self Storage">
@@ -160,18 +201,45 @@
               <p class="location-address">1212 Erie Avenue<br>North Tonawanda, NY 14120</p>
               <div class="location-offer">
                 <p class="location-promo">50% off first two months on select units</p>
-                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$34.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-start-price"><span class="location-price-label">Facility starting at</span> <strong>$34.50</strong><span class="location-price-period">/mo</span></p>
                 <p class="location-offer-details">5×10 unit · $69/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
+
+              <div class="unit-comparison">
+                <h4>Unit sizes &amp; monthly rates</h4>
+                <ul class="unit-list">
+                  <li class="unit-row" data-size="5x10" data-price="34.5" data-regular="69" data-amenities="drive" data-available="true">
+                    <div><strong>5 × 10 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$34.50<span>/mo</span></strong><small>First 2 months · $69.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x10" data-price="49.5" data-regular="99" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 10 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="69.5" data-regular="139" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$69.50<span>/mo</span></strong><small>First 2 months · $139.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x20" data-price="179" data-regular="179" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 20 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$179.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x30" data-price="99" data-regular="99" data-amenities="parking" data-available="true">
+                    <div><strong>10 × 30 ft</strong><small>Outdoor parking · call for approval</small></div>
+                    <div class="unit-rate"><strong>$99.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
+                  </li>
+                </ul>
               </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website">
                   <img src="images/facilities/north-tonawanda-storage-corrected.png" alt="North Tonawanda Self Storage">
                 </a>
+                <a class="unit-rent-link" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
               </div>
             </div>
           </article>
 
-          <article class="storage-card location-card">
+          <article class="storage-card location-card" data-facility="colvin-storage" data-amenities="access security">
             <a class="card-stretched-link" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website"></a>
             <a class="facility-logo facility-logo-colvin" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website">
               <img src="images/facilities/colvin-storage-corrected.png" alt="Colvin Storage">
@@ -182,18 +250,49 @@
               <p class="location-address">540 Colvin Avenue<br>Buffalo, NY 14216</p>
               <div class="location-offer">
                 <p class="location-promo">50% off first two months on select units</p>
-                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-start-price"><span class="location-price-label">Facility starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
                 <p class="location-offer-details">5×10 unit · $99/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
+
+              <div class="unit-comparison">
+                <h4>Unit sizes &amp; monthly rates</h4>
+                <ul class="unit-list">
+                  <li class="unit-row" data-size="5x10" data-price="49.5" data-regular="99" data-amenities="" data-available="true">
+                    <div><strong>5 × 10 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x10" data-price="64.5" data-regular="129" data-amenities="" data-available="true">
+                    <div><strong>10 × 10 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$64.50<span>/mo</span></strong><small>First 2 months · $129.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="79.5" data-regular="159" data-amenities="" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$79.50<span>/mo</span></strong><small>First 2 months · $159.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x20" data-price="189" data-regular="189" data-amenities="" data-available="true">
+                    <div><strong>10 × 20 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$189.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x30" data-price="125" data-regular="125" data-amenities="parking" data-available="true">
+                    <div><strong>10 × 30 ft</strong><small>Outdoor parking</small></div>
+                    <div class="unit-rate"><strong>$125.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x30" data-price="369" data-regular="369" data-amenities="" data-available="false">
+                    <div><strong>10 × 30 ft</strong><small>Storage unit · <span class="wait-status">Waitlist</span></small></div>
+                    <div class="unit-rate"><strong>$369.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
+                  </li>
+                </ul>
               </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website">
                   <img src="images/facilities/colvin-storage-corrected.png" alt="Colvin Storage">
                 </a>
+                <a class="unit-rent-link" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
               </div>
             </div>
           </article>
 
-          <article class="storage-card location-card amherst-location-card">
+          <article class="storage-card location-card amherst-location-card" data-facility="amherst" data-amenities="access security">
             <a class="card-stretched-link" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website"></a>
             <a class="facility-logo facility-logo-amherst" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website">
               <img src="images/facilities/amherst-self-storage-black-gray.png" alt="Amherst Self Storage">
@@ -207,18 +306,37 @@
               <p class="location-address">321 Commerce Drive<br>Amherst, NY 14228</p>
               <div class="location-offer">
                 <p class="location-promo">50% off first four months on select units</p>
-                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$24.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-start-price"><span class="location-price-label">Facility starting at</span> <strong>$24.50</strong><span class="location-price-period">/mo</span></p>
                 <p class="location-offer-details">5×10 unit · $49/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
+
+              <div class="unit-comparison">
+                <h4>Unit sizes &amp; monthly rates</h4>
+                <ul class="unit-list">
+                  <li class="unit-row" data-size="5x10" data-price="24.5" data-regular="49" data-amenities="" data-available="true">
+                    <div><strong>5 × 10 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$24.50<span>/mo</span></strong><small>First 4 months · $49.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x10" data-price="49.5" data-regular="99" data-amenities="" data-available="true">
+                    <div><strong>10 × 10 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 4 months · $99.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="64.5" data-regular="129" data-amenities="" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Storage unit</small></div>
+                    <div class="unit-rate"><strong>$64.50<span>/mo</span></strong><small>First 4 months · $129.00 thereafter</small></div>
+                  </li>
+                </ul>
               </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website">
                   <img src="images/facilities/amherst-self-storage-black-gray.png" alt="Amherst Self Storage">
                 </a>
+                <a class="unit-rent-link" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
               </div>
             </div>
           </article>
 
-          <article class="storage-card location-card epic-location-card">
+          <article class="storage-card location-card epic-location-card" data-facility="epic-buffalo" data-amenities="access">
             <a class="card-stretched-link" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website"></a>
             <a class="facility-logo facility-photo-niagara" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website">
               <img src="images/facilities/epic-storage-niagara-exterior.png" alt="Epic Storage Niagara exterior" style="width: 100%; max-width: none; height: 100%; object-fit: contain;">
@@ -229,19 +347,46 @@
               <p class="location-address">1485 Niagara Street<br>Buffalo, NY 14213</p>
               <div class="location-offer">
                 <p class="location-promo">50% off first two months</p>
-                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-start-price"><span class="location-price-label">Facility starting at</span> <strong>$49.50</strong><span class="location-price-period">/mo</span></p>
                 <p class="location-offer-details">5×7 unit · $99/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
                 <p class="location-extra-offer"><strong>Crescendo residents:</strong> First two months free with residency proof. New rentals only; cannot combine offers.</p>
+              </div>
+
+              <div class="unit-comparison">
+                <h4>Unit sizes &amp; monthly rates</h4>
+                <ul class="unit-list">
+                  <li class="unit-row" data-size="5x7" data-price="49.5" data-regular="99" data-amenities="protected indoor" data-available="true">
+                    <div><strong>5 × 7 ft</strong><small>Climate-protected indoor</small></div>
+                    <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="5x10" data-price="54.5" data-regular="109" data-amenities="protected indoor" data-available="true">
+                    <div><strong>5 × 10 ft</strong><small>Climate-protected indoor</small></div>
+                    <div class="unit-rate"><strong>$54.50<span>/mo</span></strong><small>First 2 months · $109.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x10" data-price="69.5" data-regular="139" data-amenities="protected indoor" data-available="true">
+                    <div><strong>10 × 10 ft</strong><small>Climate-protected indoor</small></div>
+                    <div class="unit-rate"><strong>$69.50<span>/mo</span></strong><small>First 2 months · $139.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x12" data-price="79.5" data-regular="159" data-amenities="protected indoor" data-available="true">
+                    <div><strong>10 × 12 ft</strong><small>Climate-protected indoor</small></div>
+                    <div class="unit-rate"><strong>$79.50<span>/mo</span></strong><small>First 2 months · $159.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="89.5" data-regular="179" data-amenities="protected indoor" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Climate-protected indoor</small></div>
+                    <div class="unit-rate"><strong>$89.50<span>/mo</span></strong><small>First 2 months · $179.00 thereafter</small></div>
+                  </li>
+                </ul>
               </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
                 </a>
+                <a class="unit-rent-link" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
               </div>
             </div>
           </article>
 
-          <article class="storage-card location-card epic-location-card">
+          <article class="storage-card location-card epic-location-card" data-facility="epic-clarence" data-amenities="access">
             <a class="card-stretched-link" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website"></a>
             <a class="facility-logo facility-photo-clarence" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website">
               <img src="images/facilities/epic-storage-clarence-center-exterior.jpg" alt="Epic Storage Clarence Center exterior" style="width: 100%; max-width: none; height: 100%; object-fit: cover;">
@@ -252,18 +397,65 @@
               <p class="location-address">8550 Roll Road<br>Clarence Center, NY 14032</p>
               <div class="location-offer">
                 <p class="location-promo">50% off first two months</p>
-                <p class="location-start-price"><span class="location-price-label">Starting at</span> <strong>$54.50</strong><span class="location-price-period">/mo</span></p>
+                <p class="location-start-price"><span class="location-price-label">Facility starting at</span> <strong>$54.50</strong><span class="location-price-period">/mo</span></p>
                 <p class="location-offer-details">10×10 unit · $109/mo after offer.<br>6-month minimum stay · 1-year regular-rate guarantee.</p>
+              </div>
+
+              <div class="unit-comparison">
+                <h4>Unit sizes &amp; monthly rates</h4>
+                <ul class="unit-list">
+                  <li class="unit-row" data-size="10x10" data-price="54.5" data-regular="109" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 10 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$54.50<span>/mo</span></strong><small>First 2 months · $109.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="74.5" data-regular="149" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x15" data-price="89.5" data-regular="179" data-amenities="climate indoor" data-available="true">
+                    <div><strong>10 × 15 ft</strong><small>Climate-controlled indoor · 1st floor</small></div>
+                    <div class="unit-rate"><strong>$89.50<span>/mo</span></strong><small>First 2 months · $179.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x16" data-price="74.5" data-regular="149" data-amenities="climate indoor" data-available="true">
+                    <div><strong>10 × 16 ft</strong><small>Climate-controlled indoor · 2nd floor</small></div>
+                    <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x17" data-price="74.5" data-regular="149" data-amenities="climate indoor" data-available="true">
+                    <div><strong>10 × 17 ft</strong><small>Climate-controlled indoor · 2nd floor</small></div>
+                    <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x17" data-price="114.5" data-regular="229" data-amenities="climate drive" data-available="false">
+                    <div><strong>10 × 17 ft</strong><small>Climate-controlled drive-up · <span class="wait-status">Waitlist</span></small></div>
+                    <div class="unit-rate"><strong>$114.50<span>/mo</span></strong><small>First 2 months · $229.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x20" data-price="94.5" data-regular="189" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 20 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$94.50<span>/mo</span></strong><small>First 2 months · $189.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x20" data-price="124.5" data-regular="249" data-amenities="climate drive" data-available="true">
+                    <div><strong>10 × 20 ft</strong><small>Climate-controlled drive-up</small></div>
+                    <div class="unit-rate"><strong>$124.50<span>/mo</span></strong><small>First 2 months · $249.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x25" data-price="109.5" data-regular="219" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 25 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$109.50<span>/mo</span></strong><small>First 2 months · $219.00 thereafter</small></div>
+                  </li>
+                  <li class="unit-row" data-size="10x30" data-price="124.5" data-regular="249" data-amenities="drive" data-available="true">
+                    <div><strong>10 × 30 ft</strong><small>Drive-up</small></div>
+                    <div class="unit-rate"><strong>$124.50<span>/mo</span></strong><small>First 2 months · $249.00 thereafter</small></div>
+                  </li>
+                </ul>
               </div>
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
                 </a>
+                <a class="unit-rent-link" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
               </div>
             </div>
           </article>
 
-          <article class="storage-card location-card">
+          <article class="storage-card location-card" data-facility="colvin-garages" data-amenities="">
             <a class="card-stretched-link" href="https://www.534colvingarages.com/" target="_blank" rel="noopener" aria-label="Visit the 534 Colvin Garages website"></a>
             <a class="facility-logo facility-logo-garages" href="https://www.534colvingarages.com/" target="_blank" rel="noopener" aria-label="Visit the 534 Colvin Garages website">
               <img src="images/facilities/534-colvin-garages.png" alt="534 Colvin Garages">
@@ -277,16 +469,18 @@
                 <p class="location-start-price">Call for pricing</p>
                 <p class="location-offer-details">Contact the facility for availability and waitlist information.</p>
               </div>
+
               <div class="location-actions">
                 <a class="location-logo-button" href="https://www.534colvingarages.com/" target="_blank" rel="noopener" aria-label="Visit the 534 Colvin Garages website">
                   <img src="images/facilities/534-colvin-garages.png" alt="534 Colvin Garages">
                 </a>
+                <a class="unit-rent-link" href="https://www.534colvingarages.com/" target="_blank" rel="noopener">Contact facility</a>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="location-offer-notice">Starting prices reflect advertised promotional monthly rent on the lowest-priced available unit. Rates, fees, promotions and availability may change; visit the facility rental page for current details.</p>
+        <p class="location-offer-notice">Unit rates and availability were checked on December 29, 2026, and are not a live inventory feed. Introductory prices are temporary; regular rent is shown for comparison. Minimum stays, fees and eligibility may apply. Confirm current prices and availability on the facility rental page.</p>
       </div>
     </section>
 
@@ -471,96 +665,148 @@
   ]
 };
     const locations = Array.from(grid.querySelectorAll('.location-card')).map((card, index) => {
-      const zip = card.querySelector('.location-address').textContent.match(/\b\d{5}\b/)?.[0];
+      const zip = card.querySelector('.location-address')?.textContent.match(/\b\d{5}\b/)?.[0];
       const badge = document.createElement('span');
       badge.className = 'zip-distance';
       badge.hidden = true;
       card.querySelector('.location-card-content').prepend(badge);
-      return {card, index, zip, coords: localZips[zip], badge};
+      return {card, index, zip, coords: localZips[zip] || null, badge, miles: null,
+        amenities: (card.dataset.amenities || '').split(/\s+/),
+        rows: Array.from(card.querySelectorAll('.unit-row'))};
     });
-    if (locations.some(location => !location.coords)) return;
-    let searchId = 0;
-    let controller;
+    const controls = document.getElementById('comparison-controls');
+    const size = document.getElementById('filter-size');
+    const price = document.getElementById('filter-price');
+    const basis = document.getElementById('price-basis');
+    const amenity = document.getElementById('filter-amenity');
+    const radius = document.getElementById('filter-distance');
+    const sort = document.getElementById('filter-sort');
+    const nearestOption = sort.querySelector('option[value="nearest"]');
+    const count = document.getElementById('comparison-count');
+    const empty = document.getElementById('comparison-empty');
+    let searchId = 0, controller, activeZip = '';
+    const cache = new Map(Object.entries(localZips));
 
     function distance(a, b) {
       const rad = Math.PI / 180;
-      const dLat = (b[0] - a[0]) * rad;
-      const dLon = (b[1] - a[1]) * rad;
+      const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
       const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
       return 3958.76 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
     }
-    function setFeedback(text, error = false) {
-      feedback.textContent = text;
+    function setFeedback(message, error = false) {
+      feedback.textContent = message;
       feedback.classList.toggle('is-error', error);
     }
-    function restore() {
-      locations.forEach(location => {
-        location.badge.hidden = true;
-        grid.append(location.card);
+    function applyFilters() {
+      const unitFilter = Boolean(size.value || price.value || amenity.value);
+      const results = locations.map(location => {
+        const matching = location.rows.filter(row => {
+          const tags = (row.dataset.amenities || '').split(/\s+/);
+          return row.dataset.available === 'true' &&
+            (!size.value || row.dataset.size === size.value) &&
+            (!price.value || Number(row.dataset[basis.value]) <= Number(price.value)) &&
+            (!amenity.value || tags.includes(amenity.value) || location.amenities.includes(amenity.value));
+        });
+        location.rows.forEach(row => { row.hidden = unitFilter && !matching.includes(row); });
+        const validDistance = !radius.value || (location.miles !== null && location.miles <= Number(radius.value));
+        const visible = (!unitFilter || matching.length > 0) && validDistance;
+        location.card.hidden = !visible;
+        const best = Math.min(Infinity, ...matching.map(row => Number(row.dataset[basis.value])));
+        return {location, visible, best, units:matching.length};
       });
-      heading.textContent = 'Our Locations';
-      note.hidden = true;
+      const order = sort.value;
+      results.sort((a,b) => {
+        if (order === 'price' && a.best !== b.best) return a.best < b.best ? -1 : 1;
+        if (order === 'nearest' && a.location.miles !== b.location.miles)
+          return (a.location.miles ?? Infinity) < (b.location.miles ?? Infinity) ? -1 : 1;
+        return a.location.index - b.location.index;
+      });
+      results.forEach(({location}) => grid.append(location.card));
+      const visible = results.filter(x => x.visible);
+      const units = visible.reduce((total,x) => total + x.units, 0);
+      count.textContent = visible.length + ' facilities · ' + units + ' advertised rentable unit types';
+      empty.hidden = visible.length !== 0;
+      heading.textContent = activeZip ? 'Storage near ' + activeZip : 'Our Locations';
+      if (activeZip) {
+        const known = locations.filter(x => x.miles !== null);
+        const nearest = Math.min(Infinity, ...known.map(x => x.miles));
+        note.textContent = (nearest > 50 && known.length ? 'Our listings are in Western New York. ' : '') +
+          'Distances are estimates between ZIP code centers, not driving distances.' +
+          (known.length !== locations.length ? ' Some locations have no distance available.' : '');
+        note.hidden = false;
+      } else note.hidden = true;
+    }
+    function clearLocation() {
+      activeZip = '';
+      locations.forEach(x => { x.miles = null; x.badge.hidden = true; });
+      radius.value = '';
+      radius.disabled = true;
+      nearestOption.disabled = true;
+      if (sort.value === 'nearest') sort.value = 'default';
+      applyFilters();
     }
     async function lookup(zip, signal) {
-      if (Object.prototype.hasOwnProperty.call(localZips, zip)) return localZips[zip];
-      const response = await fetch('https://api.zippopotam.us/us/' + encodeURIComponent(zip), {signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!zip) return null;
+      if (cache.has(zip)) return cache.get(zip);
+      const response = await fetch('https://api.zippopotam.us/us/' + encodeURIComponent(zip), {signal, credentials:'omit', referrerPolicy:'no-referrer'});
       if (response.status === 404) return null;
       if (!response.ok) throw new Error('ZIP lookup unavailable');
-      const result = await response.json();
-      const place = result.places?.[0];
+      const place = (await response.json()).places?.[0];
       const coords = [Number(place?.latitude), Number(place?.longitude)];
       if (!place || !coords.every(Number.isFinite)) return null;
+      cache.set(zip, coords);
       return coords;
     }
-
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      const zip = input.value.trim();
-      const id = ++searchId;
+      const zip = input.value.trim(), id = ++searchId;
       controller?.abort();
-      controller = new AbortController();
-      restore();
+      clearLocation();
       input.removeAttribute('aria-invalid');
       reset.hidden = false;
       if (!/^\d{5}$/.test(zip)) {
         button.disabled = false;
-        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-invalid','true');
         setFeedback('Enter a valid 5-digit US ZIP code.', true);
         input.focus();
         return;
       }
+      controller = new AbortController();
+      const signal = controller.signal;
+      const currentController = controller;
+      const timeout = setTimeout(() => currentController.abort(), 6500);
       button.disabled = true;
       setFeedback('Finding nearby storage...');
-      const currentController = controller;
-      const signal = currentController.signal;
-      const timeout = setTimeout(() => currentController.abort(), 6500);
       try {
         const origin = await lookup(zip, signal);
         if (id !== searchId) return;
         if (!origin) {
-          input.setAttribute('aria-invalid', 'true');
-          setFeedback('ZIP code not found. Check the number and try again.', true);
+          input.setAttribute('aria-invalid','true');
+          setFeedback('ZIP code not found. Check the number and try again.',true);
           return;
         }
-        const ranked = locations.map(location => ({...location, miles: distance(origin, location.coords)}))
-          .sort((a, b) => a.miles - b.miles || a.index - b.index);
-        ranked.forEach(location => {
-          location.badge.textContent = location.zip === zip ? 'Same ZIP code' : location.miles.toFixed(1) + ' mi by ZIP';
-          location.badge.hidden = false;
-          grid.append(location.card);
+        // One missing facility ZIP must not disable search for the entire directory.
+        const missing = [...new Set(locations.filter(x => !x.coords && x.zip).map(x => x.zip))];
+        await Promise.allSettled(missing.map(z => lookup(z, signal)));
+        if (id !== searchId) return;
+        activeZip = zip;
+        locations.forEach(x => {
+          x.coords = x.coords || cache.get(x.zip) || null;
+          x.miles = x.coords ? distance(origin,x.coords) : null;
+          x.badge.textContent = x.miles === null ? 'Distance unavailable' : x.zip === zip ? 'Same ZIP code' : x.miles.toFixed(1) + ' mi by ZIP';
+          x.badge.hidden = false;
         });
-        const nearest = ranked[0].miles;
-        heading.textContent = 'Storage locations nearest ' + zip;
-        note.textContent = (nearest > 50 ? 'Our locations are in Western New York. ' : '') +
-          'Showing ' + ranked.length + ' locations, closest first. Distances are estimates between ZIP code centers, not driving distances.';
-        note.hidden = false;
-        setFeedback(ranked.length + ' locations sorted by distance from ' + zip + '.');
+        radius.disabled = false;
+        nearestOption.disabled = false;
+        sort.value = 'nearest';
+        applyFilters();
+        setFeedback('Choose filters or compare the nearest locations.');
         const results = document.getElementById('locations');
         const offset = (document.querySelector('.site-header')?.getBoundingClientRect().height || 0) + 12;
-        window.scrollTo({top: Math.max(0, results.getBoundingClientRect().top + window.scrollY - offset), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        window.scrollTo({top:Math.max(0,results.getBoundingClientRect().top + window.scrollY - offset),behavior:'instant'});
       } catch (error) {
         if (id !== searchId) return;
-        setFeedback('ZIP lookup is temporarily unavailable. You can still browse all locations below.', true);
+        setFeedback('ZIP lookup is temporarily unavailable. You can still browse and filter locations.',true);
       } finally {
         clearTimeout(timeout);
         if (id === searchId) button.disabled = false;
@@ -574,10 +820,19 @@
       button.disabled = false;
       reset.hidden = true;
       setFeedback('');
-      restore();
+      clearLocation();
       input.focus();
     });
+    [size, price, basis, amenity, radius, sort].forEach(control => control.addEventListener('change', applyFilters));
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      size.value = price.value = amenity.value = radius.value = '';
+      basis.value = 'price';
+      sort.value = activeZip ? 'nearest' : 'default';
+      applyFilters();
+    });
     section.hidden = false;
+    controls.hidden = false;
+    applyFilters();
   })();
   </script>
 </body>
