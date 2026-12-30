@@ -125,6 +125,11 @@
     .compare-tray .button:disabled{opacity:.55;cursor:not-allowed}
     body.has-comparison{padding-bottom:88px}
     @media(max-width:600px){.compare-panel{padding:12px;scroll-margin-top:85px}.compare-table{min-width:490px}.compare-table tr>*:first-child{width:100px;padding:9px 7px}.compare-table th,.compare-table td{padding:10px}.compare-tray-inner{gap:6px;justify-content:space-between}.compare-tray .button{padding:10px 12px}.compare-clear{padding:8px 4px}.compare-tray p{font-size:.8rem}}
+
+    .unit-reserve-link{display:inline-block;position:relative;z-index:4;pointer-events:auto;color:#174878!important;font-size:.81rem;font-weight:700;text-decoration:underline;margin-top:5px;padding:5px 0;line-height:1.3}
+    .unit-reserve-link:focus-visible,.reserve-facility-link:focus-visible{outline:3px solid #356ca5;outline-offset:2px}
+    .reserve-facility-link{display:block;position:relative;z-index:4;width:100%;text-align:center;border:1px solid #092b57;border-radius:6px;color:#092b57!important;background:white;padding:10px;font-weight:700;text-decoration:none}
+    .reserve-facility-link:hover{background:#eaf2fb}.compare-table a.compare-request{color:#092b57;background:#fff;border:1px solid #092b57;border-radius:5px;text-align:center;padding:10px 5px;text-decoration:none}
   </style>
 </head>
 <body class="home-page">
@@ -219,7 +224,7 @@
             <label>Sort by<select id="filter-sort"><option value="default">Default order</option><option value="nearest" disabled>Nearest location</option><option value="price">Lowest matching price</option></select></label>
           </div>
           <div class="comparison-status"><p id="comparison-count" role="status" aria-live="polite"></p><button type="button" id="clear-filters">Clear filters</button></div>
-          <p class="comparison-help">Price filters use your selected price basis. With a unit filter applied, waitlisted units are excluded. Distance is estimated from ZIP code centers.</p>
+          <p class="comparison-help">Request a free reservation for facility confirmation, or rent online now. Price filters use your selected price basis. With a unit filter applied, waitlisted units are excluded. Distance is estimated from ZIP code centers.</p>
         </div>
         <section class="compare-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
           <div class="compare-title-row"><h3 id="compare-title" tabindex="-1">Compare facilities</h3><button type="button" id="compare-close">Close comparison</button></div>
@@ -248,23 +253,23 @@
                 <h4>Unit sizes &amp; monthly rates</h4>
                 <ul class="unit-list">
                   <li class="unit-row" data-size="5x10" data-price="34.5" data-regular="69" data-amenities="drive" data-available="true">
-                    <div><strong>5 × 10 ft</strong><small>Drive-up</small></div>
+                    <div><strong>5 × 10 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda&amp;unit=north-tonawanda-5x10-1" aria-label="Request 5 × 10 ft Drive-up at North Tonawanda Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$34.50<span>/mo</span></strong><small>First 2 months · $69.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x10" data-price="49.5" data-regular="99" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 10 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 10 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda&amp;unit=north-tonawanda-10x10-2" aria-label="Request 10 × 10 ft Drive-up at North Tonawanda Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="69.5" data-regular="139" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda&amp;unit=north-tonawanda-10x15-3" aria-label="Request 10 × 15 ft Drive-up at North Tonawanda Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$69.50<span>/mo</span></strong><small>First 2 months · $139.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x20" data-price="179" data-regular="179" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 20 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 20 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda&amp;unit=north-tonawanda-10x20-4" aria-label="Request 10 × 20 ft Drive-up at North Tonawanda Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$179.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
                   </li>
                   <li class="unit-row" data-size="10x30" data-price="99" data-regular="99" data-amenities="parking" data-available="true">
-                    <div><strong>10 × 30 ft</strong><small>Outdoor parking · call for approval</small></div>
+                    <div><strong>10 × 30 ft</strong><small>Outdoor parking · call for approval</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda&amp;unit=north-tonawanda-10x30-5" aria-label="Request 10 × 30 ft Outdoor parking · call for approval at North Tonawanda Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$99.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
                   </li>
                 </ul>
@@ -275,7 +280,7 @@
                 <a class="location-logo-button" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website">
                   <img src="images/facilities/north-tonawanda-storage-corrected.png" alt="North Tonawanda Self Storage">
                 </a>
-                <a class="unit-rent-link" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
+                <a class="unit-rent-link" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener">Rent online now</a><a class="reserve-facility-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=north-tonawanda">Request free reservation</a>
               </div>
             </div>
           </article>
@@ -299,23 +304,23 @@
                 <h4>Unit sizes &amp; monthly rates</h4>
                 <ul class="unit-list">
                   <li class="unit-row" data-size="5x10" data-price="49.5" data-regular="99" data-amenities="" data-available="true">
-                    <div><strong>5 × 10 ft</strong><small>Storage unit</small></div>
+                    <div><strong>5 × 10 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage&amp;unit=colvin-storage-5x10-1" aria-label="Request 5 × 10 ft Storage unit at Colvin Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x10" data-price="64.5" data-regular="129" data-amenities="" data-available="true">
-                    <div><strong>10 × 10 ft</strong><small>Storage unit</small></div>
+                    <div><strong>10 × 10 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage&amp;unit=colvin-storage-10x10-2" aria-label="Request 10 × 10 ft Storage unit at Colvin Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$64.50<span>/mo</span></strong><small>First 2 months · $129.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="79.5" data-regular="159" data-amenities="" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Storage unit</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage&amp;unit=colvin-storage-10x15-3" aria-label="Request 10 × 15 ft Storage unit at Colvin Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$79.50<span>/mo</span></strong><small>First 2 months · $159.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x20" data-price="189" data-regular="189" data-amenities="" data-available="true">
-                    <div><strong>10 × 20 ft</strong><small>Storage unit</small></div>
+                    <div><strong>10 × 20 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage&amp;unit=colvin-storage-10x20-4" aria-label="Request 10 × 20 ft Storage unit at Colvin Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$189.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
                   </li>
                   <li class="unit-row" data-size="10x30" data-price="125" data-regular="125" data-amenities="parking" data-available="true">
-                    <div><strong>10 × 30 ft</strong><small>Outdoor parking</small></div>
+                    <div><strong>10 × 30 ft</strong><small>Outdoor parking</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage&amp;unit=colvin-storage-10x30-5" aria-label="Request 10 × 30 ft Outdoor parking at Colvin Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$125.00<span>/mo</span></strong><small>Regular monthly rate</small></div>
                   </li>
                   <li class="unit-row" data-size="10x30" data-price="369" data-regular="369" data-amenities="" data-available="false">
@@ -330,7 +335,7 @@
                 <a class="location-logo-button" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website">
                   <img src="images/facilities/colvin-storage-corrected.png" alt="Colvin Storage">
                 </a>
-                <a class="unit-rent-link" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
+                <a class="unit-rent-link" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener">Rent online now</a><a class="reserve-facility-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=colvin-storage">Request free reservation</a>
               </div>
             </div>
           </article>
@@ -357,15 +362,15 @@
                 <h4>Unit sizes &amp; monthly rates</h4>
                 <ul class="unit-list">
                   <li class="unit-row" data-size="5x10" data-price="24.5" data-regular="49" data-amenities="" data-available="true">
-                    <div><strong>5 × 10 ft</strong><small>Storage unit</small></div>
+                    <div><strong>5 × 10 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=amherst&amp;unit=amherst-5x10-1" aria-label="Request 5 × 10 ft Storage unit at Amherst Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$24.50<span>/mo</span></strong><small>First 4 months · $49.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x10" data-price="49.5" data-regular="99" data-amenities="" data-available="true">
-                    <div><strong>10 × 10 ft</strong><small>Storage unit</small></div>
+                    <div><strong>10 × 10 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=amherst&amp;unit=amherst-10x10-2" aria-label="Request 10 × 10 ft Storage unit at Amherst Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 4 months · $99.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="64.5" data-regular="129" data-amenities="" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Storage unit</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Storage unit</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=amherst&amp;unit=amherst-10x15-3" aria-label="Request 10 × 15 ft Storage unit at Amherst Self Storage">Request reservation</a></div>
                     <div class="unit-rate"><strong>$64.50<span>/mo</span></strong><small>First 4 months · $129.00 thereafter</small></div>
                   </li>
                 </ul>
@@ -376,7 +381,7 @@
                 <a class="location-logo-button" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website">
                   <img src="images/facilities/amherst-self-storage-black-gray.png" alt="Amherst Self Storage">
                 </a>
-                <a class="unit-rent-link" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
+                <a class="unit-rent-link" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener">Rent online now</a><a class="reserve-facility-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=amherst">Request free reservation</a>
               </div>
             </div>
           </article>
@@ -401,23 +406,23 @@
                 <h4>Unit sizes &amp; monthly rates</h4>
                 <ul class="unit-list">
                   <li class="unit-row" data-size="5x7" data-price="49.5" data-regular="99" data-amenities="protected indoor" data-available="true">
-                    <div><strong>5 × 7 ft</strong><small>Climate-protected indoor</small></div>
+                    <div><strong>5 × 7 ft</strong><small>Climate-protected indoor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo&amp;unit=epic-buffalo-5x7-1" aria-label="Request 5 × 7 ft Climate-protected indoor at Epic Storage – Buffalo">Request reservation</a></div>
                     <div class="unit-rate"><strong>$49.50<span>/mo</span></strong><small>First 2 months · $99.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="5x10" data-price="54.5" data-regular="109" data-amenities="protected indoor" data-available="true">
-                    <div><strong>5 × 10 ft</strong><small>Climate-protected indoor</small></div>
+                    <div><strong>5 × 10 ft</strong><small>Climate-protected indoor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo&amp;unit=epic-buffalo-5x10-2" aria-label="Request 5 × 10 ft Climate-protected indoor at Epic Storage – Buffalo">Request reservation</a></div>
                     <div class="unit-rate"><strong>$54.50<span>/mo</span></strong><small>First 2 months · $109.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x10" data-price="69.5" data-regular="139" data-amenities="protected indoor" data-available="true">
-                    <div><strong>10 × 10 ft</strong><small>Climate-protected indoor</small></div>
+                    <div><strong>10 × 10 ft</strong><small>Climate-protected indoor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo&amp;unit=epic-buffalo-10x10-3" aria-label="Request 10 × 10 ft Climate-protected indoor at Epic Storage – Buffalo">Request reservation</a></div>
                     <div class="unit-rate"><strong>$69.50<span>/mo</span></strong><small>First 2 months · $139.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x12" data-price="79.5" data-regular="159" data-amenities="protected indoor" data-available="true">
-                    <div><strong>10 × 12 ft</strong><small>Climate-protected indoor</small></div>
+                    <div><strong>10 × 12 ft</strong><small>Climate-protected indoor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo&amp;unit=epic-buffalo-10x12-4" aria-label="Request 10 × 12 ft Climate-protected indoor at Epic Storage – Buffalo">Request reservation</a></div>
                     <div class="unit-rate"><strong>$79.50<span>/mo</span></strong><small>First 2 months · $159.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="89.5" data-regular="179" data-amenities="protected indoor" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Climate-protected indoor</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Climate-protected indoor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo&amp;unit=epic-buffalo-10x15-5" aria-label="Request 10 × 15 ft Climate-protected indoor at Epic Storage – Buffalo">Request reservation</a></div>
                     <div class="unit-rate"><strong>$89.50<span>/mo</span></strong><small>First 2 months · $179.00 thereafter</small></div>
                   </li>
                 </ul>
@@ -428,7 +433,7 @@
                 <a class="location-logo-button" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
                 </a>
-                <a class="unit-rent-link" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
+                <a class="unit-rent-link" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener">Rent online now</a><a class="reserve-facility-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-buffalo">Request free reservation</a>
               </div>
             </div>
           </article>
@@ -452,23 +457,23 @@
                 <h4>Unit sizes &amp; monthly rates</h4>
                 <ul class="unit-list">
                   <li class="unit-row" data-size="10x10" data-price="54.5" data-regular="109" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 10 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 10 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x10-1" aria-label="Request 10 × 10 ft Drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$54.50<span>/mo</span></strong><small>First 2 months · $109.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="74.5" data-regular="149" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x15-2" aria-label="Request 10 × 15 ft Drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x15" data-price="89.5" data-regular="179" data-amenities="climate indoor" data-available="true">
-                    <div><strong>10 × 15 ft</strong><small>Climate-controlled indoor · 1st floor</small></div>
+                    <div><strong>10 × 15 ft</strong><small>Climate-controlled indoor · 1st floor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x15-3" aria-label="Request 10 × 15 ft Climate-controlled indoor · 1st floor at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$89.50<span>/mo</span></strong><small>First 2 months · $179.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x16" data-price="74.5" data-regular="149" data-amenities="climate indoor" data-available="true">
-                    <div><strong>10 × 16 ft</strong><small>Climate-controlled indoor · 2nd floor</small></div>
+                    <div><strong>10 × 16 ft</strong><small>Climate-controlled indoor · 2nd floor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x16-4" aria-label="Request 10 × 16 ft Climate-controlled indoor · 2nd floor at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x17" data-price="74.5" data-regular="149" data-amenities="climate indoor" data-available="true">
-                    <div><strong>10 × 17 ft</strong><small>Climate-controlled indoor · 2nd floor</small></div>
+                    <div><strong>10 × 17 ft</strong><small>Climate-controlled indoor · 2nd floor</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x17-5" aria-label="Request 10 × 17 ft Climate-controlled indoor · 2nd floor at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$74.50<span>/mo</span></strong><small>First 2 months · $149.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x17" data-price="114.5" data-regular="229" data-amenities="climate drive" data-available="false">
@@ -476,19 +481,19 @@
                     <div class="unit-rate"><strong>$114.50<span>/mo</span></strong><small>First 2 months · $229.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x20" data-price="94.5" data-regular="189" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 20 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 20 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x20-6" aria-label="Request 10 × 20 ft Drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$94.50<span>/mo</span></strong><small>First 2 months · $189.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x20" data-price="124.5" data-regular="249" data-amenities="climate drive" data-available="true">
-                    <div><strong>10 × 20 ft</strong><small>Climate-controlled drive-up</small></div>
+                    <div><strong>10 × 20 ft</strong><small>Climate-controlled drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x20-7" aria-label="Request 10 × 20 ft Climate-controlled drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$124.50<span>/mo</span></strong><small>First 2 months · $249.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x25" data-price="109.5" data-regular="219" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 25 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 25 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x25-8" aria-label="Request 10 × 25 ft Drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$109.50<span>/mo</span></strong><small>First 2 months · $219.00 thereafter</small></div>
                   </li>
                   <li class="unit-row" data-size="10x30" data-price="124.5" data-regular="249" data-amenities="drive" data-available="true">
-                    <div><strong>10 × 30 ft</strong><small>Drive-up</small></div>
+                    <div><strong>10 × 30 ft</strong><small>Drive-up</small><a class="unit-reserve-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence&amp;unit=epic-clarence-10x30-9" aria-label="Request 10 × 30 ft Drive-up at Epic Storage – Clarence Center">Request reservation</a></div>
                     <div class="unit-rate"><strong>$124.50<span>/mo</span></strong><small>First 2 months · $249.00 thereafter</small></div>
                   </li>
                 </ul>
@@ -499,7 +504,7 @@
                 <a class="location-logo-button" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
                 </a>
-                <a class="unit-rent-link" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener">Check availability / rent</a>
+                <a class="unit-rent-link" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener">Rent online now</a><a class="reserve-facility-link" href="https://bsg-facility-registration.buccoman.chatgpt.site/reserve?facility=epic-clarence">Request free reservation</a>
               </div>
             </div>
           </article>
@@ -790,7 +795,7 @@
       addRow('Regular rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.regular))+'/mo');});
       addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?l.card.querySelector('.location-promo').textContent:'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
       addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=tags.length?tags.map(x=>features[x]).join(' · '):'Contact facility for details';});
-      addRow('Next step',(td,l)=>{const details=l.card.querySelector('.facility-profile-link'),rent=l.card.querySelector('.unit-rent-link');const a=element('a','View facility details');a.href=details.href;const b=element('a',rent.textContent);b.href=rent.href;b.className='compare-rent';b.target='_blank';b.rel='noopener';td.append(a,b);});
+      addRow('Next step',(td,l,r)=>{const details=l.card.querySelector('.facility-profile-link'),rent=l.card.querySelector('.unit-rent-link');const a=element('a','View facility details');a.href=details.href;const b=element('a',rent.textContent);b.href=rent.href;b.className='compare-rent';b.target='_blank';b.rel='noopener';td.append(a,b);const reserve=r?.querySelector('.unit-reserve-link');if(reserve){const c=element('a','Request free reservation');c.href=reserve.href;c.className='compare-request';td.append(c);}});
     }
     function updateComparison(){
       locations.forEach(l=>{const box=l.card.querySelector('.compare-checkbox');box.checked=selected.has(l);box.disabled=selected.size>=3&&!selected.has(l);});
