@@ -93,6 +93,38 @@
     .unit-rent-link:hover,.unit-rent-link:focus-visible { background:#164878; }
     @media(max-width:760px) { .comparison-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:420px) { .comparison-fields { grid-template-columns:1fr; } }
+
+    /* Side-by-side comparison */
+    .compare-panel[hidden],.compare-tray[hidden]{display:none!important}
+    .compare-select{position:relative;z-index:4;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px;border:1px solid #97a9bb;border-radius:7px;background:#fff;color:#092b57;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+    .compare-select input{width:18px;height:18px;accent-color:#092b57;cursor:pointer}
+    .compare-select:has(input:checked){background:#eaf2fb;border-color:#174878}
+    .compare-select:has(input:disabled){opacity:.6;cursor:not-allowed}
+    .compare-select:focus-within,.compare-panel button:focus-visible,.compare-tray button:focus-visible,.compare-scroll:focus-visible{outline:3px solid #356ca5;outline-offset:3px}
+    .compare-panel{margin:0 0 24px;padding:18px;background:#fff;border:1px solid #dce3eb;border-radius:10px;scroll-margin-top:110px}
+    .compare-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .compare-title-row h3{margin:0;color:#092b57;font-size:1.4rem}
+    .compare-title-row button,.compare-remove,.compare-clear{border:0;background:none;text-decoration:underline;color:#174878;font:inherit;font-weight:700;cursor:pointer;padding:8px}
+    .compare-summary{font-size:.9rem;color:#475467;margin:8px 0 12px}
+    .compare-scroll{overflow:auto;border:1px solid #dce3eb;border-radius:7px}
+    .compare-table{width:100%;border-collapse:separate;border-spacing:0;min-width:520px;font-size:.91rem;color:#092b57;table-layout:fixed}
+    .compare-table th,.compare-table td{padding:12px;border-bottom:1px solid #dce3eb;border-right:1px solid #dce3eb;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+    .compare-table thead th{background:#eaf2fb;font-size:1rem}
+    .compare-table tr:last-child>*{border-bottom:0}
+    .compare-table tr>*:last-child{border-right:0}
+    .compare-table tr>*:first-child{width:132px;position:sticky;left:0;background:#f5f7fa;z-index:1;font-weight:700}
+    .compare-table td small,.compare-table th small{display:block;color:#475467;font-size:.79rem;margin-top:4px}
+    .compare-table td strong{font-size:1.18rem;font-variant-numeric:tabular-nums}
+    .compare-table a{color:#174878;font-weight:700;display:block;margin:4px 0}
+    .compare-table .compare-rent{color:#fff;background:#092b57;border-radius:5px;text-align:center;padding:10px 5px;text-decoration:none}
+    .compare-remove{display:block;font-size:.8rem;padding:6px 0}
+    .compare-tray{position:fixed;z-index:1000;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 22px #092b5724;border-top:1px solid #dce3eb;padding:10px 16px max(10px,env(safe-area-inset-bottom));}
+    .compare-tray-inner{display:flex;align-items:center;gap:12px;justify-content:center;max-width:1050px;margin:auto}
+    .compare-tray p{margin:0;color:#092b57;font-weight:700;font-size:.9rem}
+    .compare-tray .button{border:0;cursor:pointer;min-height:44px;white-space:nowrap}
+    .compare-tray .button:disabled{opacity:.55;cursor:not-allowed}
+    body.has-comparison{padding-bottom:88px}
+    @media(max-width:600px){.compare-panel{padding:12px;scroll-margin-top:85px}.compare-table{min-width:490px}.compare-table tr>*:first-child{width:100px;padding:9px 7px}.compare-table th,.compare-table td{padding:10px}.compare-tray-inner{gap:6px;justify-content:space-between}.compare-tray .button{padding:10px 12px}.compare-clear{padding:8px 4px}.compare-tray p{font-size:.8rem}}
   </style>
 </head>
 <body class="home-page">
@@ -189,6 +221,12 @@
           <div class="comparison-status"><p id="comparison-count" role="status" aria-live="polite"></p><button type="button" id="clear-filters">Clear filters</button></div>
           <p class="comparison-help">Price filters use your selected price basis. With a unit filter applied, waitlisted units are excluded. Distance is estimated from ZIP code centers.</p>
         </div>
+        <section class="compare-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
+          <div class="compare-title-row"><h3 id="compare-title" tabindex="-1">Compare facilities</h3><button type="button" id="compare-close">Close comparison</button></div>
+          <p id="compare-summary" class="compare-summary"></p>
+          <div class="compare-scroll" role="region" aria-label="Facility comparison table, scroll horizontally on smaller screens" tabindex="0"><table class="compare-table" id="compare-table"></table></div>
+          <p class="compare-summary">Rates and availability are advertised, not guaranteed. Confirm pricing, promotions, fees and availability with the facility before renting.</p>
+        </section>
         <div id="comparison-empty" class="comparison-empty" hidden>No matching facilities. Try changing the filters or clearing your search.</div>
         <div class="card-grid location-grid">
           <article class="storage-card location-card north-tonawanda-location-card" data-facility="north-tonawanda" data-amenities="access security">
@@ -232,6 +270,7 @@
                 </ul>
               </div>
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="north-tonawanda-storage.html" aria-label="View North Tonawanda Self Storage facility details">View facility details</a>
                 <a class="location-logo-button" href="https://www.northtonawandaselfstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the North Tonawanda Self Storage website">
                   <img src="images/facilities/north-tonawanda-storage-corrected.png" alt="North Tonawanda Self Storage">
@@ -286,6 +325,7 @@
                 </ul>
               </div>
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="540-colvin-storage.html" aria-label="View Colvin Storage facility details">View facility details</a>
                 <a class="location-logo-button" href="https://www.colvinstorage.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Colvin Storage website">
                   <img src="images/facilities/colvin-storage-corrected.png" alt="Colvin Storage">
@@ -331,6 +371,7 @@
                 </ul>
               </div>
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="amherst-storage.html" aria-label="View Amherst Self Storage facility details">View facility details</a>
                 <a class="location-logo-button" href="https://www.amherstselfstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Amherst Self Storage website">
                   <img src="images/facilities/amherst-self-storage-black-gray.png" alt="Amherst Self Storage">
@@ -382,6 +423,7 @@
                 </ul>
               </div>
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="epic-storage-buffalo.html" aria-label="View Epic Storage – Buffalo facility details">View facility details</a>
                 <a class="location-logo-button" href="https://epicstorage-buffalowestside.storageunitsoftware.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Buffalo website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
@@ -452,6 +494,7 @@
                 </ul>
               </div>
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="epic-storage-clarence-center.html" aria-label="View Epic Storage – Clarence Center facility details">View facility details</a>
                 <a class="location-logo-button" href="https://www.epicstorageny.com/pages/rent" target="_blank" rel="noopener" aria-label="Visit the Epic Storage Clarence Center website">
                   <img src="images/facilities/epic-storage-transparent-web.png" alt="Epic Storage Solutions">
@@ -477,6 +520,7 @@
               </div>
 
               <div class="location-actions">
+                <label class="compare-select"><input type="checkbox" class="compare-checkbox" autocomplete="off"> Compare this facility</label>
                 <a class="facility-profile-link" href="534-colvin-garages.html" aria-label="View 534 Colvin Garages facility details">View facility details</a>
                 <a class="location-logo-button" href="https://www.534colvingarages.com/" target="_blank" rel="noopener" aria-label="Visit the 534 Colvin Garages website">
                   <img src="images/facilities/534-colvin-garages.png" alt="534 Colvin Garages">
@@ -571,6 +615,13 @@
       </div>
     </section>
   </main>
+  <div class="compare-tray" id="compare-tray" hidden>
+    <div class="compare-tray-inner">
+      <p id="compare-selection" role="status" aria-live="polite"></p>
+      <button type="button" class="button" id="compare-open" disabled>Compare</button>
+      <button type="button" class="compare-clear" id="compare-clear">Clear</button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-content">
@@ -692,6 +743,74 @@
     const count = document.getElementById('comparison-count');
     const empty = document.getElementById('comparison-empty');
     let searchId = 0, controller, activeZip = '';
+    const selected = new Set();
+    const tray = document.getElementById('compare-tray');
+    const panel = document.getElementById('compare-panel');
+    const compareTable = document.getElementById('compare-table');
+    const compareSummary = document.getElementById('compare-summary');
+    const compareOpen = document.getElementById('compare-open');
+    const compareSelection = document.getElementById('compare-selection');
+    const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+    const nameOf = location => location.card.querySelector('h3').textContent.trim();
+    const features = {drive:'Drive-up access',climate:'Climate-controlled',protected:'Climate-protected indoor',indoor:'Indoor storage',parking:'Outdoor vehicle parking',access:'24/7 access',security:'Video surveillance'};
+    function matchingRows(location) {
+      return location.rows.filter(row => {
+        const tags = (row.dataset.amenities || '').split(/\s+/);
+        return row.dataset.available === 'true' &&
+          (!size.value || row.dataset.size === size.value) &&
+          (!price.value || Number(row.dataset[basis.value]) <= Number(price.value)) &&
+          (!amenity.value || tags.includes(amenity.value) || location.amenities.includes(amenity.value));
+      });
+    }
+    function bestRow(location) {
+      if (radius.value && (location.miles === null || location.miles > Number(radius.value))) return null;
+      return matchingRows(location).sort((a,b) => Number(a.dataset[basis.value])-Number(b.dataset[basis.value]) || Number(a.dataset.regular)-Number(b.dataset.regular))[0] || null;
+    }
+    function element(tag,value) { const el=document.createElement(tag); if(value!==undefined) el.textContent=value; return el; }
+    function cellText(cell,primary,secondary) { cell.append(element('strong',primary)); if(secondary)cell.append(element('small',secondary)); }
+    function renderComparison() {
+      const list=[...selected];
+      const rows=list.map(bestRow);
+      compareSummary.textContent=(size.value ? 'Selected unit size: '+size.options[size.selectedIndex].text : 'Lowest advertised matching unit at each facility; sizes may differ.')+' '+(basis.value==='regular'?'Based on regular monthly rate.':'Based on introductory / advertised rate.')+' Swipe the table on a smaller screen if needed.';
+      compareTable.replaceChildren();
+      compareTable.style.minWidth=list.length===3?'650px':'490px';
+      const head=element('thead'),body=element('tbody'),header=element('tr');
+      const corner=element('th','Facility');corner.scope='col';header.append(corner);
+      for(const location of list){
+        const th=element('th',nameOf(location));th.scope='col';
+        const remove=element('button','Remove');remove.type='button';remove.className='compare-remove';remove.setAttribute('aria-label','Remove '+nameOf(location)+' from comparison');remove.addEventListener('click',()=>{selected.delete(location);updateComparison();if(!panel.hidden)document.getElementById('compare-title').focus({preventScroll:true});else compareOpen.focus();});
+        th.append(remove);header.append(th);
+      }
+      head.append(header);compareTable.append(head,body);
+      function addRow(name,fill){const tr=element('tr'),th=element('th',name);th.scope='row';tr.append(th);list.forEach((location,i)=>{const td=element('td');fill(td,location,rows[i]);tr.append(td);});body.append(tr);}
+      addRow('Address',(td,l)=>{const a=l.card.querySelector('.location-address');td.textContent=Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(', ');});
+      addRow('Distance',(td,l)=>{td.textContent=!activeZip?'Enter a ZIP code':l.miles===null?'Not available':l.zip===activeZip?'Same ZIP code':l.miles.toFixed(1)+' mi by ZIP';});
+      addRow('Matching unit',(td,l,r)=>{if(!r){td.textContent=l.rows.length?'No matching rentable unit':'Currently full · contact facility';return;}cellText(td,r.querySelector('div strong').textContent,r.querySelector('div small').textContent);});
+      addRow('Advertised rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.price))+'/mo',r.querySelector('.unit-rate small').textContent);});
+      addRow('Regular rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.regular))+'/mo');});
+      addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?l.card.querySelector('.location-promo').textContent:'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
+      addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=tags.length?tags.map(x=>features[x]).join(' · '):'Contact facility for details';});
+      addRow('Next step',(td,l)=>{const details=l.card.querySelector('.facility-profile-link'),rent=l.card.querySelector('.unit-rent-link');const a=element('a','View facility details');a.href=details.href;const b=element('a',rent.textContent);b.href=rent.href;b.className='compare-rent';b.target='_blank';b.rel='noopener';td.append(a,b);});
+    }
+    function updateComparison(){
+      locations.forEach(l=>{const box=l.card.querySelector('.compare-checkbox');box.checked=selected.has(l);box.disabled=selected.size>=3&&!selected.has(l);});
+      tray.hidden=selected.size===0;
+      document.body.classList.toggle('has-comparison',selected.size>0);
+      compareSelection.textContent=selected.size+' of 3 selected';
+      compareOpen.disabled=selected.size<2;
+      compareOpen.textContent=selected.size<2?'Compare':'Compare ('+selected.size+')';
+      if(selected.size<2)panel.hidden=true;
+      if(!panel.hidden)renderComparison();
+    }
+    locations.forEach(l=>{
+      const box=l.card.querySelector('.compare-checkbox');
+      box.setAttribute('aria-label','Compare '+nameOf(l));
+      box.addEventListener('change',()=>{if(box.checked&&selected.size<3)selected.add(l);else selected.delete(l);updateComparison();});
+    });
+    compareOpen.addEventListener('click',()=>{if(selected.size<2)return;panel.hidden=false;renderComparison();document.getElementById('compare-title').focus({preventScroll:true});panel.scrollIntoView({behavior:'instant',block:'start'});});
+    document.getElementById('compare-close').addEventListener('click',()=>{panel.hidden=true;compareOpen.focus();});
+    document.getElementById('compare-clear').addEventListener('click',()=>{selected.clear();updateComparison();document.getElementById('filter-size').focus();});
+
     const cache = new Map(Object.entries(localZips));
 
     function distance(a, b) {
@@ -707,13 +826,7 @@
     function applyFilters() {
       const unitFilter = Boolean(size.value || price.value || amenity.value);
       const results = locations.map(location => {
-        const matching = location.rows.filter(row => {
-          const tags = (row.dataset.amenities || '').split(/\s+/);
-          return row.dataset.available === 'true' &&
-            (!size.value || row.dataset.size === size.value) &&
-            (!price.value || Number(row.dataset[basis.value]) <= Number(price.value)) &&
-            (!amenity.value || tags.includes(amenity.value) || location.amenities.includes(amenity.value));
-        });
+        const matching = matchingRows(location);
         location.rows.forEach(row => { row.hidden = unitFilter && !matching.includes(row); });
         const validDistance = !radius.value || (location.miles !== null && location.miles <= Number(radius.value));
         const visible = (!unitFilter || matching.length > 0) && validDistance;
@@ -742,6 +855,7 @@
           (known.length !== locations.length ? ' Some locations have no distance available.' : '');
         note.hidden = false;
       } else note.hidden = true;
+      updateComparison();
     }
     function clearLocation() {
       activeZip = '';
