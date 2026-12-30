@@ -807,7 +807,7 @@
       box.setAttribute('aria-label','Compare '+nameOf(l));
       box.addEventListener('change',()=>{if(box.checked&&selected.size<3)selected.add(l);else selected.delete(l);updateComparison();});
     });
-    compareOpen.addEventListener('click',()=>{if(selected.size<2)return;panel.hidden=false;renderComparison();document.getElementById('compare-title').focus({preventScroll:true});panel.scrollIntoView({behavior:'instant',block:'start'});});
+    compareOpen.addEventListener('click',()=>{if(selected.size<2)return;panel.hidden=false;renderComparison();document.getElementById('compare-title').focus({preventScroll:true});const headerOffset=(document.querySelector('.site-header')?.getBoundingClientRect().height||0)+12;window.scrollTo({top:Math.max(0,panel.getBoundingClientRect().top+window.scrollY-headerOffset),behavior:'instant'});});
     document.getElementById('compare-close').addEventListener('click',()=>{panel.hidden=true;compareOpen.focus();});
     document.getElementById('compare-clear').addEventListener('click',()=>{selected.clear();updateComparison();document.getElementById('filter-size').focus();});
 
