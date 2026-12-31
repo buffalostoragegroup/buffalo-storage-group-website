@@ -79,6 +79,8 @@
     .comparison-empty { padding:24px; background:#f5f7fa; border-radius:8px; color:#092b57; }
     .location-grid { align-items:start; grid-auto-rows:auto; }
     .location-card { height:auto; }
+    .independent-cover{width:100%;height:180px;object-fit:cover;display:block}
+    .independent-detail{margin:.8rem 0;overflow-wrap:anywhere}.independent-detail p{white-space:pre-line;margin:.2rem 0;font-size:.9rem}.independent-location-card .location-address{overflow-wrap:anywhere}
     .unit-comparison { position:relative; z-index:2; margin:16px 0 8px; pointer-events:none; }
     .unit-comparison h4 { margin:0 0 7px; font-size:1rem; color:#092b57; }
     .unit-list { list-style:none; margin:0; padding:0; }
@@ -676,6 +678,7 @@
     const heading = document.getElementById('location-results-title');
     const note = document.getElementById('zip-result-note');
     if (!grid || !heading || !note) return;
+    const independentStatus= document.createElement('p'); independentStatus.className='comparison-help'; independentStatus.setAttribute('role','status'); independentStatus.hidden=true; grid.before(independentStatus);
 
     // Approximate ZIP centroids, cached locally for common Western New York ZIPs.
     // Other US ZIP codes are looked up using the public Zippopotam.us API.
@@ -753,7 +756,7 @@
     -78.9543
   ]
 };
-    const locations = Array.from(grid.querySelectorAll('.location-card')).map((card, index) => {
+    const makeLocation = (card, index) => {
       const zip = card.querySelector('.location-address')?.textContent.match(/\b\d{5}\b/)?.[0];
       const badge = document.createElement('span');
       badge.className = 'zip-distance';
@@ -761,8 +764,9 @@
       card.querySelector('.location-card-content').prepend(badge);
       return {card, index, zip, coords: localZips[zip] || null, badge, miles: null,
         amenities: (card.dataset.amenities || '').split(/\s+/),
-        rows: Array.from(card.querySelectorAll('.unit-row'))};
-    });
+        rows: Array.from(card.querySelectorAll('.unit-row')), independent:card.dataset.independent==='true'};
+    };
+    const locations = Array.from(grid.querySelectorAll('.location-card')).map(makeLocation);
     const controls = document.getElementById('comparison-controls');
     const size = document.getElementById('filter-size');
     const price = document.getElementById('filter-price');
@@ -816,11 +820,11 @@
       function addRow(name,fill){const tr=element('tr'),th=element('th',name);th.scope='row';tr.append(th);list.forEach((location,i)=>{const td=element('td');fill(td,location,rows[i]);tr.append(td);});body.append(tr);}
       addRow('Address',(td,l)=>{const a=l.card.querySelector('.location-address');td.textContent=Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(', ');});
       addRow('Distance',(td,l)=>{td.textContent=!activeZip?'Enter a ZIP code':l.miles===null?'Not available':l.zip===activeZip?'Same ZIP code':l.miles.toFixed(1)+' mi by ZIP';});
-      addRow('Matching unit',(td,l,r)=>{if(!r){td.textContent=l.rows.length?'No matching rentable unit':'Currently full · contact facility';return;}cellText(td,r.querySelector('div strong').textContent,r.querySelector('div small').textContent);});
+      addRow('Matching unit',(td,l,r)=>{if(!r){td.textContent=l.independent?'See facility listing for advertised sizes and rates':l.rows.length?'No matching rentable unit':'Currently full · contact facility';return;}cellText(td,r.querySelector('div strong').textContent,r.querySelector('div small').textContent);});
       addRow('Advertised rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.price))+'/mo',r.querySelector('.unit-rate small').textContent);});
       addRow('Regular rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.regular))+'/mo');});
-      addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?l.card.querySelector('.location-promo').textContent:'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
-      addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=tags.length?tags.map(x=>features[x]).join(' · '):'Contact facility for details';});
+      addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.independent?(l.card.querySelector('.location-promo')?.textContent||'Contact facility'):l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?l.card.querySelector('.location-promo').textContent:'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
+      addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=l.independent?(l.card.querySelector('.independent-amenities')?.textContent||'Contact facility for details'):tags.length?tags.map(x=>features[x]).join(' · '):'Contact facility for details';});
       addRow('Next step',(td,l,r)=>{const details=l.card.querySelector('.facility-profile-link'),rent=l.card.querySelector('.unit-rent-link');const a=element('a','View facility details');a.href=details.href;const b=element('a',rent.textContent);b.href=rent.href;b.className='compare-rent';b.target='_blank';b.rel='noopener';td.append(a,b);const reserve=r?.querySelector('.unit-reserve-link');if(reserve){const c=element('a','Request free reservation');c.href=reserve.href;c.className='compare-request';td.append(c);}});
     }
     function updateComparison(){
@@ -833,11 +837,12 @@
       if(selected.size<2)panel.hidden=true;
       if(!panel.hidden)renderComparison();
     }
-    locations.forEach(l=>{
+    function bindCompare(l){
       const box=l.card.querySelector('.compare-checkbox');
       box.setAttribute('aria-label','Compare '+nameOf(l));
       box.addEventListener('change',()=>{if(box.checked&&selected.size<3)selected.add(l);else selected.delete(l);updateComparison();});
-    });
+    }
+    locations.forEach(bindCompare);
     compareOpen.addEventListener('click',()=>{if(selected.size<2)return;panel.hidden=false;renderComparison();document.getElementById('compare-title').focus({preventScroll:true});const headerOffset=(document.querySelector('.site-header')?.getBoundingClientRect().height||0)+12;window.scrollTo({top:Math.max(0,panel.getBoundingClientRect().top+window.scrollY-headerOffset),behavior:'instant'});});
     document.getElementById('compare-close').addEventListener('click',()=>{panel.hidden=true;compareOpen.focus();});
     document.getElementById('compare-clear').addEventListener('click',()=>{selected.clear();updateComparison();document.getElementById('filter-size').focus();});
@@ -875,7 +880,7 @@
       results.forEach(({location}) => grid.append(location.card));
       const visible = results.filter(x => x.visible);
       const units = visible.reduce((total,x) => total + x.units, 0);
-      count.textContent = visible.length + ' facilities · ' + units + ' advertised rentable unit types';
+      count.textContent = visible.length + ' facilities · ' + units + ' comparable rentable unit types' + (locations.some(x=>x.independent) ? (unitFilter ? ' · Independent listings with unstructured rates excluded by filters' : ' · Independent rates shown separately') : '');
       empty.hidden = visible.length !== 0;
       heading.textContent = activeZip ? 'Storage near ' + activeZip : 'Our Locations';
       if (activeZip) {
@@ -938,6 +943,8 @@
           return;
         }
         // One missing facility ZIP must not disable search for the entire directory.
+        await independentReady;
+        if (id !== searchId) return;
         const missing = [...new Set(locations.filter(x => !x.coords && x.zip).map(x => x.zip))];
         await Promise.allSettled(missing.map(z => lookup(z, signal)));
         if (id !== searchId) return;
@@ -982,9 +989,42 @@
       sort.value = activeZip ? 'nearest' : 'default';
       applyFilters();
     });
+    async function loadIndependent(){
+      const origin='https://bsg-facility-registration.buccoman.chatgpt.site';
+      const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),4000);
+      try{
+        const res=await fetch(origin+'/api/public/listings',{credentials:'omit',signal:abort.signal,cache:'no-store'});
+        if(!res.ok)throw Error('Listings unavailable');
+        const data=await res.json();
+        if(!Array.isArray(data.listings))throw Error('Invalid listings');
+        for(const d of data.listings){
+          if(!d || !/^[a-f0-9-]{36}$/i.test(d.id)||typeof d.facilityName!=='string'||!/^\d{5}(-\d{4})?$/.test(d.zip))continue;
+          const href=origin+'/listings#'+d.id;
+          const card=element('article');card.className='storage-card location-card independent-location-card';card.dataset.independent='true';card.dataset.facility=d.id;
+          if(d.hasPhoto){const image=element('img');image.src=origin+'/api/public/listing-photo?id='+encodeURIComponent(d.id)+'&index=0';image.alt=d.facilityName;image.loading='lazy';image.className='independent-cover';image.addEventListener('error',()=>image.remove());card.append(image);}
+          const content=element('div');content.className='location-card-content';
+          const label=element('p','Independent storage facility');label.className='facility-type';
+          const address=element('p',[d.street,[d.city,d.state,d.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '));address.className='location-address';
+          content.append(element('h3',d.facilityName),label,address);
+          for(const [title,key,cls] of [['Specials','promotions','location-promo'],['Sizes and monthly rates','units','independent-rates'],['Availability','availability','independent-availability'],['Features','amenities','independent-amenities']]){
+            if(typeof d[key]!=='string'||!d[key].trim())continue;const p=element('p',d[key]);p.className=cls;
+            const block=element('div');block.className='independent-detail';block.append(element('strong',title),p);content.append(block);
+          }
+          content.append(element('p','Confirm current prices and availability with the facility.'));
+          const actions=element('div');actions.className='location-actions';
+          const compare=element('label');compare.className='compare-select';const box=element('input');box.type='checkbox';box.className='compare-checkbox';box.autocomplete='off';compare.append(box,document.createTextNode(' Compare this facility'));
+          const profile=element('a','View facility details');profile.className='facility-profile-link';profile.href=href;
+          const reserve=element('a',d.canReserve?'Request free reservation':'View listing');reserve.className='unit-rent-link';reserve.href=href;
+          actions.append(compare,profile,reserve);content.append(actions);card.append(content);grid.append(card);
+          const location=makeLocation(card,locations.length);locations.push(location);bindCompare(location);
+        }
+      }catch{independentStatus.textContent='Independent listings are temporarily unavailable. Existing BSG facilities are still shown.';independentStatus.hidden=false;}
+      finally{clearTimeout(timeout);applyFilters();}
+    }
     section.hidden = false;
     controls.hidden = false;
     applyFilters();
+    const independentReady=loadIndependent();
   })();
   </script>
 </body>
