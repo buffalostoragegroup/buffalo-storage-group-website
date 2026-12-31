@@ -820,11 +820,11 @@
       function addRow(name,fill){const tr=element('tr'),th=element('th',name);th.scope='row';tr.append(th);list.forEach((location,i)=>{const td=element('td');fill(td,location,rows[i]);tr.append(td);});body.append(tr);}
       addRow('Address',(td,l)=>{const a=l.card.querySelector('.location-address');td.textContent=Array.from(a.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(', ');});
       addRow('Distance',(td,l)=>{td.textContent=!activeZip?'Enter a ZIP code':l.miles===null?'Not available':l.zip===activeZip?'Same ZIP code':l.miles.toFixed(1)+' mi by ZIP';});
-      addRow('Matching unit',(td,l,r)=>{if(!r){td.textContent=l.independent?'See facility listing for advertised sizes and rates':l.rows.length?'No matching rentable unit':'Currently full · contact facility';return;}cellText(td,r.querySelector('div strong').textContent,r.querySelector('div small').textContent);});
+      addRow('Matching unit',(td,l,r)=>{if(!r){td.textContent=l.independent&&!l.rows.length?'See facility listing for advertised sizes and rates':l.rows.length?'No matching rentable unit':'Currently full · contact facility';return;}cellText(td,r.querySelector('div strong').textContent,r.querySelector('div small').textContent);});
       addRow('Advertised rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.price))+'/mo',r.querySelector('.unit-rate small').textContent);});
       addRow('Regular rate',(td,l,r)=>{if(!r){td.textContent='—';return;}cellText(td,currency.format(Number(r.dataset.regular))+'/mo');});
-      addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.independent?(l.card.querySelector('.location-promo')?.textContent||'Contact facility'):l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?l.card.querySelector('.location-promo').textContent:'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
-      addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=l.independent?(l.card.querySelector('.independent-amenities')?.textContent||'Contact facility for details'):tags.length?tags.map(x=>features[x]).join(' · '):'Contact facility for details';});
+      addRow('Promotion',(td,l,r)=>{td.textContent=!r?(l.independent&&!l.rows.length?(l.card.querySelector('.location-promo')?.textContent||'Contact facility'):l.rows.length?'No matching offer':'Contact facility for waitlist'):Number(r.dataset.price)<Number(r.dataset.regular)?(l.card.querySelector('.location-promo')?.textContent||'Introductory rate; contact facility for terms'):'Regular rate';if(r&&Number(r.dataset.price)<Number(r.dataset.regular)){const terms=l.card.querySelector('.location-offer-details')?.textContent.match(/6-month minimum stay.*$/i)?.[0];if(terms)td.append(element('small',terms));const extra=l.card.querySelector('.location-extra-offer');if(extra)td.append(element('small',extra.textContent));}});
+      addRow('Features',(td,l,r)=>{const tags=[...new Set([...l.amenities,...(r?.dataset.amenities||'').split(/\s+/)])].filter(x=>features[x]);td.textContent=tags.length?tags.map(x=>features[x]).join(' · '):l.independent?(l.card.querySelector('.independent-amenities')?.textContent||'Contact facility for details'):'Contact facility for details';});
       addRow('Next step',(td,l,r)=>{const details=l.card.querySelector('.facility-profile-link'),rent=l.card.querySelector('.unit-rent-link');const a=element('a','View facility details');a.href=details.href;const b=element('a',rent.textContent);b.href=rent.href;b.className='compare-rent';b.target='_blank';b.rel='noopener';td.append(a,b);const reserve=r?.querySelector('.unit-reserve-link');if(reserve){const c=element('a','Request free reservation');c.href=reserve.href;c.className='compare-request';td.append(c);}});
     }
     function updateComparison(){
@@ -880,7 +880,7 @@
       results.forEach(({location}) => grid.append(location.card));
       const visible = results.filter(x => x.visible);
       const units = visible.reduce((total,x) => total + x.units, 0);
-      count.textContent = visible.length + ' facilities · ' + units + ' comparable rentable unit types' + (locations.some(x=>x.independent) ? (unitFilter ? ' · Independent listings with unstructured rates excluded by filters' : ' · Independent rates shown separately') : '');
+      count.textContent = visible.length + ' facilities · ' + units + ' comparable rentable unit types' + (locations.some(x=>x.independent&&!x.rows.length) ? (unitFilter ? ' · Listings without searchable unit data excluded by filters' : ' · Some independent rates shown separately') : '');
       empty.hidden = visible.length !== 0;
       heading.textContent = activeZip ? 'Storage near ' + activeZip : 'Our Locations';
       if (activeZip) {
@@ -1010,6 +1010,18 @@
             if(typeof d[key]!=='string'||!d[key].trim())continue;const p=element('p',d[key]);p.className=cls;
             const block=element('div');block.className='independent-detail';block.append(element('strong',title),p);content.append(block);
           }
+          const inventory=Array.isArray(d.inventory)?d.inventory:[];
+          const list=element('ul');list.className='unit-list';
+          for(const u of inventory){
+            if(!u||typeof u.type!=='string'||!/^\d{1,2}x\d{1,2}$/.test(u.size)||typeof u.regular!=='number'||typeof u.intro!=='number'||!Number.isFinite(u.regular)||!Number.isFinite(u.intro)||u.regular<=0||u.intro<0||u.intro>u.regular||typeof u.available!=='boolean')continue;
+            const row=element('li');row.className='unit-row';row.dataset.size=u.size;row.dataset.price=String(u.intro);row.dataset.regular=String(u.regular);row.dataset.available=String(u.available);row.dataset.amenities=Array.isArray(u.features)?u.features.filter(f=>Object.hasOwn(features,f)).join(' '):'';
+            const label=element('div');label.append(element('strong',u.size.replace('x',' × ')+' ft'),element('small',u.type+(u.available?'':' · Contact facility / waitlist')));
+            if(u.available&&d.canReserve){const link=element('a','Request reservation');link.className='unit-reserve-link';link.href=href;label.append(link);}
+            const rate=element('div');rate.className='unit-rate';rate.append(element('strong',currency.format(u.intro)+'/mo'),element('small',u.intro<u.regular?'Introductory · '+currency.format(u.regular)+' thereafter':'Regular monthly rate'));
+            row.append(label,rate);list.append(row);
+            if(!Array.from(size.options).some(o=>o.value===u.size)){const option=element('option',u.size.replace('x',' × ')+' ft');option.value=u.size;size.append(option);}
+          }
+          if(list.children.length){const block=element('div');block.className='unit-comparison';block.append(element('h4','Searchable unit sizes & monthly rates'),list);content.append(block);}
           content.append(element('p','Confirm current prices and availability with the facility.'));
           const actions=element('div');actions.className='location-actions';
           const compare=element('label');compare.className='compare-select';const box=element('input');box.type='checkbox';box.className='compare-checkbox';box.autocomplete='off';compare.append(box,document.createTextNode(' Compare this facility'));
@@ -1025,6 +1037,13 @@
     controls.hidden = false;
     applyFilters();
     const independentReady=loadIndependent();
+    // Track clicks, not rental completions. Do not send names, emails, or ZIP codes to analytics.
+    document.addEventListener('click',event=>{
+      const a=event.target.closest?.('a');if(!a||typeof window.gtag!=='function')return;
+      if(a.matches('.unit-reserve-link,.reserve-facility-link')||a.classList.contains('unit-rent-link')&&a.textContent.includes('reservation'))window.gtag('event','reservation_start');
+      else if(a.matches('.unit-rent-link')&&/rent online/i.test(a.textContent))window.gtag('event','rent_online_click');
+      else if(a.textContent.trim().toLowerCase().includes('list your facility'))window.gtag('event','listing_start');
+    });
   })();
   </script>
 </body>
